@@ -1,0 +1,49 @@
+name: star_defender
+description: "A 2D top-down space shooter mobile game built with Flutter and Flame"
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  
+  # Game engine - Core Flame framework for game development
+  flame: ^1.10.0
+  
+  # Physics engine - For collision detection and physics simulation
+  flame_forge2d: ^0.16.0
+  
+  # Audio - Sound effects and background music
+  flame_audio: ^2.1.0
+  audioplayers: ^5.2.1
+  
+  # State management - For managing game state
+  provider: ^6.1.1
+  
+  # UI Icons
+  cupertino_icons: ^1.0.8
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
+  
+  # Asset directories for game resources
+  assets:
+    - assets/images/
+    - assets/sounds/
+    - assets/fonts/
+    - assets/sounds/edm-gaming-music-335408.mp3
+    - assets/sounds/explosion-42132.mp3
+    - assets/sounds/explosion-fx-343683.mp3
+    - assets/sounds/laser-312360.mp3
+    - assets/sounds/medium-explosion-40472.mp3
+    - assets/sounds/medium-explosion-40472 (1).mp3
+    - assets/sounds/powerup-41954.mp3

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Audio Test - Star Defender</title>
+    <style>
+        body {
+            background: #000;
+            color: #0ff;
+            font-family: Arial, sans-serif;
+            padding: 40px;
+            text-align: center;
+        }
+        h1 {
+            color: #0ff;
+            text-shadow: 0 0 10px #0ff;
+        }
+        button {
+            background: #0ff;
+            color: #000;
+            border: none;
+            padding: 15px 30px;
+            margin: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        button:hover {
+            background: #0dd;
+        }
+        .status {
+            margin: 20px;
+            padding: 20px;
+            background: #111;
+            border: 2px solid #0ff;
+            border-radius: 10px;
+        }
+        .success {
+            color: #0f0;
+        }
+        .error {
+            color: #f00;
+        }
+    </style>
+</head>
+<body>
+    <h1>🔊 Star Defender Audio Test</h1>
+    <p>Click the buttons below to test each audio file:</p>
+    
+    <div>
+        <button onclick="testAudio('assets/sounds/edm-gaming-music-335408.mp3', 'Background Music')">
+            🎵 Test Background Music
+        </button>
+        <button onclick="testAudio('assets/sounds/laser-312360.mp3', 'Laser')">
+            🔫 Test Laser Sound
+        </button>
+        <button onclick="testAudio('assets/sounds/explosion-42132.mp3', 'Small Explosion')">
+            💥 Test Small Explosion
+        </button>
+        <button onclick="testAudio('assets/sounds/medium-explosion-40472.mp3', 'Medium Explosion')">
+            💥 Test Medium Explosion
+        </button>
+        <button onclick="testAudio('assets/sounds/explosion-fx-343683.mp3', 'Large Explosion')">
+            💥 Test Large Explosion
+        </button>
+        <button onclick="testAudio('assets/sounds/powerup-41954.mp3', 'Power-up')">
+            ✨ Test Power-up Sound
+        </button>
+    </div>
+
+    <div class="status" id="status">
+        <p>Status: Ready to test</p>
+        <p>Click any button above to test audio playback</p>
+    </div>
+
+    <div class="status">
+        <h3>Instructions:</h3>
+        <ol style="text-align: left; display: inline-block;">
+            <li>Open this file by running: <code>flutter run -d chrome test_audio.html</code></li>
+            <li>Or simply open it directly in Chrome from the file system</li>
+            <li>Click each button to test if the audio files play</li>
+            <li>Check the status messages below each button</li>
+            <li>If you hear sound, the files are working!</li>
+            <li>If you don't hear sound, check your browser console (F12)</li>
+        </ol>
+    </div>
+
+    <script>
+        let currentAudio = null;
+
+        function testAudio(path, name) {
+            const statusDiv = document.getElementById('status');
+            
+            try {
+                // Stop any currently playing audio
+                if (currentAudio) {
+                    currentAudio.pause();
+                    currentAudio = null;
+                }
+
+                statusDiv.innerHTML = `<p class="success">▶️ Playing: ${name}</p><p>File: ${path}</p>`;
+                
+                // Create and play audio
+                currentAudio = new Audio(path);
+                currentAudio.volume = 0.7;
+                
+                currentAudio.addEventListener('canplaythrough', () => {
+                    statusDiv.innerHTML += `<p class="success">✅ Audio loaded successfully!</p>`;
+                });
+                
+                currentAudio.addEventListener('playing', () => {
+                    statusDiv.innerHTML += `<p class="success">🔊 Audio is playing!</p>`;
+                });
+                
+                currentAudio.addEventListener('error', (e) => {
+                    statusDiv.innerHTML = `<p class="error">❌ Error loading audio: ${e.message || 'Unknown error'}</p><p>File: ${path}</p>`;
+                    console.error('Audio error:', e);
+                });
+                
+                currentAudio.addEventListener('ended', () => {
+                    statusDiv.innerHTML += `<p>✅ Playback completed</p>`;
+                });
+                
+                // Attempt to play
+                const playPromise = currentAudio.play();
+                
+                if (playPromise !== undefined) {
+                    playPromise
+                        .then(() => {
+                            console.log('Audio playing successfully:', name);
+                        })
+                        .catch(error => {
+                            statusDiv.innerHTML = `<p class="error">❌ Playback failed: ${error.message}</p><p>This might be a browser autoplay policy issue</p>`;
+                            console.error('Playback error:', error);
+                        });
+                }
+                
+            } catch (error) {
+                statusDiv.innerHTML = `<p class="error">❌ Exception: ${error.message}</p>`;
+                console.error('Test error:', error);
+            }
+        }
+
+        // Log when page loads
+        console.log('🔊 Audio Test Page Loaded');
+        console.log('Click any button to test audio playback');
+    </script>
+</body>
+</html>
